@@ -35,6 +35,9 @@ class LinkedList {
             return this.append(value);
             // We just have to call the append method, but we returned it as well so that the code will be terminated here itself and further Node creation and insertion code should not run.
         }
+        else if (index === 0) {
+            return this.prepend(value);
+        }
         const newNode = { value: value, next: null };
         let beforeNode = this.traverseNode(index - 1);
         // Here we made a separate function to traverse to the Node after which the newNode need to be Inserted. We made a separate function for traversal as this same function can be used for deletion as well, and can also be used at other places as well.
