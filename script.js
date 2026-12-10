@@ -31,12 +31,12 @@ class LinkedList {
     }
     insert(index, value) {
         // Check params
-        if (index >= length) {
+        if (index === 0) {
+            return this.prepend(value);
+        }
+        else if (index >= length) {
             return this.append(value);
             // We just have to call the append method, but we returned it as well so that the code will be terminated here itself and further Node creation and insertion code should not run.
-        }
-        else if (index === 0) {
-            return this.prepend(value);
         }
         const newNode = { value: value, next: null };
         let beforeNode = this.traverseNode(index - 1);
