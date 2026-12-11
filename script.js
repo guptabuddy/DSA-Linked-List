@@ -56,6 +56,45 @@ class LinkedList {
         }
         return currentNode;
     }
+    remove(index) {
+        if (index < 0 || index >= this.length) {
+            return null;
+        }
+        // else if (index === 0 && this.length === 1) {
+        //     this.tail = null;
+        //     this.head = null;
+        //     this.length--;
+        // }
+        else if (index === 0) {
+            let deletionNode = this.head;
+            let afterNode = deletionNode.next;
+            deletionNode.next = null;
+            this.head = afterNode;
+            if (this.length === 1) {
+                this.tail = null;
+            }
+            this.length--;
+        }
+        // else if (index === this.length - 1) {
+        //     // let deletionNode = this.tail;
+        //     let beforeNode = this.traverseNode(index - 1);
+        //     this.tail = beforeNode;
+        //     beforeNode.next = null;
+        //     this.length--;
+        // }
+        else {
+            let beforeNode = this.traverseNode(index - 1);
+            let deletionNode = beforeNode.next;
+            let afterNode = deletionNode.next;
+            deletionNode.next = null;
+            beforeNode.next = afterNode;
+            if (index === this.length - 1) {
+                this.tail = beforeNode;
+            }
+            this.length--;
+        }
+    }
+
 }
 
 const linkedList1 = new LinkedList(10);
@@ -64,5 +103,48 @@ linkedList1.append(16);
 linkedList1.prepend(1);
 // linkedList1.insert(44, 9);
 linkedList1.insert(2, 99);
+linkedList1.insert(3, 101);
+// linkedList1.remove()
 let list = linkedList1.printList();
 console.log(list);
+
+
+
+
+
+
+
+
+
+
+
+// // Code by AI (for Remove method)
+// remove(index) {
+//     if (index < 0 || index >= this.length) {
+//         return null;
+//     }
+
+//     let deletionNode;
+
+//     if (index === 0) {
+//         deletionNode = this.head;
+//         this.head = this.head.next;
+
+//         if (this.length === 1) {
+//             this.tail = null;
+//         }
+//     }
+//     else {
+//         const beforeNode = this.traverseNode(index - 1);
+//         deletionNode = beforeNode.next;
+//         beforeNode.next = deletionNode.next;
+
+//         if (index === this.length - 1) {
+//             this.tail = beforeNode;
+//         }
+//     }
+
+//     deletionNode.next = null;
+//     this.length--;
+//     return deletionNode; // Or `return this;` if you prefer method chaining
+// }
