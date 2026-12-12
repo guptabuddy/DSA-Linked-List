@@ -9,14 +9,30 @@ class LinkedList {
     }
     append(value) {
         const newNode = { value: value, next: null };
-        this.tail.next = newNode;
-        this.tail = newNode;
+        // We have to take into the consideration the case when the linked list is created and then every node is removed using the remove method, in that case when we are appending a node we will not have any head or tail. So we have to check if the head exists or not, if not then we have to make a head and tail.
+        // This above paragraph case needs to be implement in a lot of these methods, do it afterwards.
+        if (!this.head) {
+            this.head = newNode;
+            this.tail = newNode;
+        }
+        else {
+            this.tail.next = newNode;
+            this.tail = newNode;
+        }
         this.length++;
     }
     prepend(value) {
         const newNode = { value: value, next: null };
-        newNode.next = this.head;
-        this.head = newNode;
+        // We have to take into the consideration the case when the linked list is created and then every node is removed using the remove method, in that case when we are prepending a node we will not have any head or tail. So we have to check if the head exists or not, if not then we have to make a head and tail.
+        // This above paragraph case needs to be implement in a lot of these methods, do it afterwards.
+        if (!this.head) {
+            this.head = newNode;
+            this.tail = newNode;
+        }
+        else {
+            newNode.next = this.head;
+            this.head = newNode;
+        }
         this.length++;
     }
     printList() {
